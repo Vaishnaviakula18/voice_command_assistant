@@ -180,15 +180,4 @@ Say it clearly: "Hey Vaishnavi". Speech recognition needs an internet connection
 - More system commands (Wi-Fi, Bluetooth, lock screen)
 - Offline speech recognition
 
----
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-## 👩‍💻 Author
-
-**Vaishnavi**
-Feel free to ⭐ the repo if you found it useful!
