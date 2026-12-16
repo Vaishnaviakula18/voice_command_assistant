@@ -30,6 +30,8 @@ voice_command_assistant/
 ├── ai_processor.py     # Google Gemini integration
 ├── requirements.txt    # Python dependencies
 ├── .env                # Your API key (NOT uploaded to GitHub)
+├── .env.example        # Template for .env
+├── .gitignore
 └── README.md
 ```
 
@@ -72,10 +74,10 @@ source venv/bin/activate
 ### 4. Install dependencies
 
 ```bash
-pip install SpeechRecognition pyttsx3 pyaudio pyautogui python-dotenv google-generativeai pyobjc
+pip install -r requirements.txt
 ```
 
-> `pyobjc` is required for `pyttsx3` to work on macOS.
+> This also installs `pyobjc`, which `pyttsx3` needs on macOS.
 
 ### 5. Get a free Gemini API key
 
@@ -90,6 +92,8 @@ In the project folder, create a file named `.env` and add:
 ```
 GOOGLE_API_KEY=your_api_key_here
 ```
+
+Optional: to force a specific Gemini model, add `GEMINI_MODEL=model-name` (see [available models](https://ai.google.dev/gemini-api/docs/models)).
 
 > ⚠️ Never upload your `.env` file to GitHub. Make sure it's listed in `.gitignore`.
 
@@ -146,7 +150,7 @@ python main.py
 - [pyttsx3](https://pypi.org/project/pyttsx3/): text to speech
 - [PyAudio](https://pypi.org/project/PyAudio/): microphone access
 - [PyAutoGUI](https://pypi.org/project/PyAutoGUI/): keyboard and screenshot automation
-- [google-generativeai](https://pypi.org/project/google-generativeai/): Gemini AI
+- [google-genai](https://pypi.org/project/google-genai/): Gemini AI
 - [python-dotenv](https://pypi.org/project/python-dotenv/): environment variables
 
 ---
@@ -161,6 +165,9 @@ Check that your microphone permission is enabled for your terminal, speak clearl
 
 **Typing, copy/paste or screenshots don't work**
 Enable **Accessibility** and **Screen Recording** permissions for your terminal, then restart it.
+
+**AI says "I can't access my AI functions"**
+The Gemini model name may have been retired. Set `GEMINI_MODEL` in `.env` to a current model from the link above.
 
 **AI replies "Please set up your free Google API key"**
 Check that `.env` is in the same folder as `main.py` and contains `GOOGLE_API_KEY=...` with no spaces or quotes.
@@ -179,5 +186,4 @@ Say it clearly: "Hey Vaishnavi". Speech recognition needs an internet connection
 - Cross-platform support (Windows and Linux)
 - More system commands (Wi-Fi, Bluetooth, lock screen)
 - Offline speech recognition
-
 
